@@ -6,7 +6,7 @@
 <title>Rakesh &amp; Chithra – Wedding Reception</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Imperial+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Carattere&display=swap" rel="stylesheet">
 <style>
   :root { --bg:#fbf6ef; --ink:#3b2a24; --accent:#a8323e; --gold:#b98b3e; --card:#fffdf9; }
   * { box-sizing:border-box; margin:0; }
@@ -26,14 +26,9 @@
   .label { letter-spacing:.25em; text-transform:uppercase; font-size:.72rem; color:var(--gold); margin-bottom:6px; }
   .big { font-size:1.4rem; }
   .small { opacity:.8; margin-top:4px; }
-  #count { display:flex; justify-content:center; gap:18px; margin-top:6px; }
-  #count div { min-width:56px; }
-  #count b { display:block; font-size:1.3rem; font-weight:400; color:#c3b5a3; }
-  #count small { font-size:.6rem; letter-spacing:.15em; text-transform:uppercase; color:#cfc3b3; }
-  .label.muted { color:#cfc3b3; }
-  a.btn { display:inline-block; margin-top:16px; padding:11px 26px; border:1px solid var(--accent); color:var(--accent);
-          text-decoration:none; letter-spacing:.15em; text-transform:uppercase; font-size:.78rem; transition:.2s; }
-  a.btn:hover { background:var(--accent); color:#fff; }
+  a.btn { display:inline-block; margin-top:14px; padding:8px 20px; border:1px solid rgba(168,50,62,.35); color:rgba(168,50,62,.6);
+          text-decoration:none; letter-spacing:.12em; text-transform:uppercase; font-size:.66rem; transition:.2s; }
+  a.btn:hover { background:var(--accent); border-color:var(--accent); color:#fff; }
   .tagline { margin-top:26px; font-size:1.15rem; font-style:italic; color:var(--accent); }
   footer { margin-top:44px; font-style:italic; opacity:.8; }
 
@@ -53,7 +48,7 @@
   #intro { position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center;
            padding:24px; text-align:center; transition:opacity 1.2s ease;
            background:radial-gradient(circle at 50% 38%, #fffaf3 0%, #fbf0e6 55%, #f5e1d8 100%); }
-  #intro p { font-family:'Imperial Script','Great Vibes',cursive; font-size:clamp(2.6rem,11vw,4.4rem); line-height:1.2;
+  #intro p { font-family:'Carattere','Great Vibes',cursive; font-size:clamp(2.6rem,11vw,4.4rem); line-height:1.2;
              color:var(--accent); animation:fadeIn 1s ease-out both; }
   #intro.hide { opacity:0; pointer-events:none; }
   body:not(.go) main, body:not(.go) main::before, body:not(.go) main > * { animation-play-state:paused; }
@@ -68,30 +63,16 @@
   <p class="sub">with the blessings of their families,<br>request the pleasure of your company</p>
   <hr>
   <p class="label">Date &amp; Time</p>
-  <p class="big"><a class="venue" id="cal" href="#" title="Add to calendar">Saturday, 28th August 2027</a></p>
+  <p class="big"><a class="venue" id="cal" href="#" title="Add to calendar">28th August 2027, Saturday</a></p>
   <p class="small">4:30 PM – 8:30 PM</p>  <hr>
   <p class="label">Venue</p>
   <p class="big"><a class="venue" href="https://thegazeboheritage.com/" target="_blank" rel="noopener">The Gazebo Heritage</a></p>
   <p class="small">Shoranur, Palakkad, Kerala</p>
   <a class="btn" href="https://www.google.com/maps/place/The+Gazebo+Heritage/@10.7782626,76.276823,1071m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3ba7db4efe3e0e95:0x3c2b6a97e9d0e3c!8m2!3d10.7782626!4d76.2793979!16s%2Fg%2F11g9q7m5cf!5m1!1e1?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">View on Map</a>
   <hr>
-  <p class="label muted">Counting down</p>
-  <div id="count"></div>
   <footer>We look forward to celebrating with you!</footer>
 </main>
 <script>
-  const target = new Date('2027-08-28T16:30:00+05:30');
-  const el = document.getElementById('count');
-  function tick() {
-    let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
-    const d = Math.floor(s / 86400); s %= 86400;
-    const h = Math.floor(s / 3600); s %= 3600;
-    const m = Math.floor(s / 60); s %= 60;
-    el.innerHTML = [['Days',d],['Hours',h],['Mins',m],['Secs',s]]
-      .map(([l,v]) => `<div><b>${v}</b><small>${l}</small></div>`).join('');
-  }
-  tick(); setInterval(tick, 1000);
-
   /* Add to calendar: 28 Aug 2027, 4:30-8:30 PM IST (11:00-15:00 UTC) */
   document.getElementById('cal').addEventListener('click', e => {
     e.preventDefault();
