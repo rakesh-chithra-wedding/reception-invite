@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rakesh &amp; Chithra – Wedding Reception</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Imperial+Script&display=swap" rel="stylesheet">
 <style>
   :root { --bg:#fbf6ef; --ink:#3b2a24; --accent:#a8323e; --gold:#b98b3e; --card:#fffdf9; }
   * { box-sizing:border-box; margin:0; }
@@ -13,8 +16,8 @@
          padding:56px 28px 44px; box-shadow:0 10px 40px rgba(59,42,36,.08); position:relative; }
   main::before { content:""; position:absolute; inset:10px; border:1px solid var(--gold); opacity:.5; pointer-events:none; }
   .kicker { letter-spacing:.3em; text-transform:uppercase; font-size:.78rem; color:var(--gold); }
-  h1 { font-weight:400; font-size:clamp(2.2rem,8vw,3.2rem); line-height:1.15; margin:18px 0 6px; color:var(--accent); }
-  h1 span { display:block; font-size:1.4rem; color:var(--gold); font-style:italic; margin:4px 0; }
+  h1 { font-family:'Imperial Script','Great Vibes',cursive; font-weight:400; font-size:clamp(3rem,12vw,4.4rem); line-height:1.1; margin:14px 0 6px; color:var(--accent); }
+  h1 span { display:block; font-size:2rem; color:var(--gold); margin:0; }
   .sub { font-style:italic; margin-bottom:28px; }
   hr { border:0; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:26px 0; }
   .label { letter-spacing:.25em; text-transform:uppercase; font-size:.72rem; color:var(--gold); margin-bottom:6px; }
@@ -40,10 +43,9 @@
   @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
   @keyframes frame { from { inset:40px; opacity:0; } to { inset:10px; opacity:.5; } }
   @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.15); } }
-  .petal { position:fixed; top:-30px; width:10px; height:14px; background:var(--accent); opacity:.25;
-           border-radius:80% 0 80% 0; pointer-events:none; animation:fall linear infinite; }
-  @keyframes fall { to { transform:translateY(110vh) rotate(360deg) translateX(40px); } }
-  .petal.burst { z-index:11; opacity:.55; animation-iteration-count:1; animation-timing-function:ease-in; }
+  .petal { position:fixed; top:0; left:0; width:10px; height:14px; background:var(--accent); opacity:.25;
+           border-radius:80% 0 80% 0; pointer-events:none; will-change:transform; }
+  .petal.burst { z-index:11; opacity:.55; }
   /* Intro screen */
   #intro { position:fixed; inset:0; z-index:10; background:var(--bg); display:flex; align-items:center; justify-content:center;
            padding:24px; transition:opacity 1.2s ease; }
@@ -66,7 +68,7 @@
   <hr>
   <p class="label">Venue</p>
   <p class="big">Gazebo Heritage</p>
-  <p class="small">Shoranur, Palakkad</p>
+  <p class="small">Shoranur, Palakkad, Kerala</p>
   <a class="btn" href="https://www.google.com/maps/place/The+Gazebo+Heritage/@10.7782626,76.276823,1071m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3ba7db4efe3e0e95:0x3c2b6a97e9d0e3c!8m2!3d10.7782626!4d76.2793979!16s%2Fg%2F11g9q7m5cf!5m1!1e1?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">View on Map</a>
   <hr>
   <p class="label muted">Counting down</p>
@@ -90,27 +92,66 @@
   setTimeout(() => {
     intro.classList.add('hide');
     document.body.classList.add('go');
-    const colors = ['#a8323e', '#c9485b', '#e58a96'];
-    for (let i = 0; i < 45; i++) {
-      const p = document.createElement('div');
-      p.className = 'petal burst';
-      const w = 8 + Math.random() * 9;
-      p.style.cssText = `left:${Math.random() * 100}vw; width:${w}px; height:${w * 1.4}px;` +
-        `background:${colors[i % 3]}; animation-duration:${5 + Math.random() * 4}s; animation-delay:${Math.random() * 1.5}s;`;
-      p.addEventListener('animationend', () => p.remove());
-      document.body.appendChild(p);
-    }
+    for (let i = 0; i < 45; i++) spawn(true, i);
     setTimeout(() => intro.remove(), 1400);
   }, 2000);
 
   document.querySelectorAll('main > *').forEach((e, i) => e.style.animationDelay = (0.3 + i * 0.12) + 's');
-  for (let i = 0; i < 12; i++) {
-    const p = document.createElement('div');
-    p.className = 'petal';
-    p.style.left = Math.random() * 100 + 'vw';
-    p.style.animationDuration = (10 + Math.random() * 10) + 's';
-    p.style.animationDelay = (-Math.random() * 15) + 's';
-    document.body.appendChild(p);
+  /* Falling petals that move away from the mouse / finger */
+  const petals = [], colors = ['#a8323e', '#c9485b', '#e58a96'];
+  let mx = -999, my = -999;
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+  addEventListener('pointerleave', () => { mx = my = -999; });
+  addEventListener('pointerup', e => { if (e.pointerType === 'touch') mx = my = -999; });
+  const touchPos = e => { const t = e.touches[0]; if (t) { mx = t.clientX; my = t.clientY; } };
+  addEventListener('touchstart', touchPos, { passive: true });
+  addEventListener('touchmove', touchPos, { passive: true });
+  addEventListener('touchend', () => { mx = my = -999; }, { passive: true });
+  addEventListener('touchcancel', () => { mx = my = -999; }, { passive: true });
+
+  function spawn(burst, i) {
+    const el = document.createElement('div');
+    el.className = burst ? 'petal burst' : 'petal';
+    const w = burst ? 8 + Math.random() * 9 : 10;
+    el.style.width = w + 'px'; el.style.height = w * 1.4 + 'px';
+    if (burst) el.style.background = colors[i % 3];
+    document.body.appendChild(el);
+    petals.push({
+      el, burst,
+      x: Math.random() * innerWidth,
+      y: burst ? -30 - Math.random() * 600 : Math.random() * innerHeight,
+      vx: 0, vy: 0,
+      fall: burst ? 90 + Math.random() * 60 : 40 + Math.random() * 40,
+      ph: Math.random() * 6.28, fq: 0.5 + Math.random(),
+      rot: Math.random() * 360, rs: (Math.random() - 0.5) * 90
+    });
+  }
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (let i = 0; i < 12; i++) spawn(false, i);
+    let last = performance.now();
+    (function frame(now) {
+      const dt = Math.min((now - last) / 1000, 0.05); last = now;
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const p = petals[i];
+        const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
+        if (d < 120 && d > 0.1) {
+          const f = (1 - d / 120) * 2600 * dt;
+          p.vx += dx / d * f; p.vy += dy / d * f;
+        }
+        const k = Math.exp(-1.6 * dt);
+        p.vx *= k; p.vy *= k;
+        p.x += (Math.sin(now / 1000 * p.fq + p.ph) * 22 + p.vx) * dt;
+        p.y += (p.fall + p.vy) * dt;
+        p.rot += (p.rs + p.vx * 0.5) * dt;
+        if (p.y > innerHeight + 30 || p.x < -80 || p.x > innerWidth + 80) {
+          if (p.burst) { p.el.remove(); petals.splice(i, 1); continue; }
+          p.y = -30; p.x = Math.random() * innerWidth; p.vx = p.vy = 0;
+        }
+        p.el.style.transform = `translate3d(${p.x}px,${p.y}px,0) rotate(${p.rot}deg)`;
+      }
+      requestAnimationFrame(frame);
+    })(last);
   }
 </script>
 </body>
